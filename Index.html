@@ -1,0 +1,90 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Colour Demo</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #101522;
+  color: white;
+  text-align: center;
+}
+header {
+  background: #202b40;
+  padding: 20px;
+  font-size: 24px;
+  font-weight: bold;
+}
+.card {
+  background: #202b40;
+  margin: 20px;
+  padding: 20px;
+  border-radius: 14px;
+}
+.colors {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.color {
+  padding: 16px 22px;
+  border-radius: 10px;
+  font-weight: bold;
+}
+.red { background: #ed354b; }
+.green { background: #18a66a; }
+.violet { background: #8746dc; }
+button {
+  background: #3478f6;
+  color: white;
+  border: none;
+  padding: 13px 25px;
+  border-radius: 8px;
+  font-size: 16px;
+}
+#result { font-size: 22px; margin: 15px; }
+</style>
+</head>
+<body>
+
+<header>COLOUR DEMO</header>
+
+<div class="card">
+  <h2>Welcome User</h2>
+  <p>Colour Result Demo Dashboard</p>
+</div>
+
+<div class="card">
+  <h3>Colour Options</h3>
+  <div class="colors">
+    <div class="color red">RED</div>
+    <div class="color green">GREEN</div>
+    <div class="color violet">VIOLET</div>
+  </div>
+</div>
+
+<div class="card">
+  <h3>Demo Result Generator</h3>
+  <div id="result">No Result Yet</div>
+  <button onclick="generateResult()">Generate Demo Result</button>
+</div>
+
+<script>
+function generateResult() {
+  const colors = ["RED", "GREEN", "VIOLET"];
+  const result = colors[
+    Math.floor(Math.random() * colors.length)
+  ];
+  document.getElementById("result").innerText =
+    "Demo Result: " + result;
+}
+</script>
+
+</body>
+</html>
